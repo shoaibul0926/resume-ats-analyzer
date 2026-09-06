@@ -1,0 +1,19 @@
+{
+  "name": "resume-ats-analyzer",
+  "version": "1.0.0",
+  "description": "AI resume analyzer and ATS optimizer: scores a resume against a job description, surfaces missing keywords, and rewrites weak bullet points with AI.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.12.0"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "multer": "^2.2.0",
+    "pdf-parse": "^2.4.5",
+    "mammoth": "^1.12.1"
+  }
+}

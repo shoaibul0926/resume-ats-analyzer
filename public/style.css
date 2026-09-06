@@ -1,0 +1,251 @@
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --text: #1c2333;
+  --muted: #5c6478;
+  --border: #e3e7f0;
+  --accent: #4a5cf0;
+  --accent-dark: #3644c4;
+  --good: #1f9d55;
+  --warn: #d97706;
+  --bad: #dc2626;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.topbar {
+  padding: 32px 24px 16px;
+  text-align: center;
+}
+
+.topbar h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.topbar p {
+  margin: 0;
+  color: var(--muted);
+}
+
+main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 16px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(20, 25, 45, 0.04);
+}
+
+.field {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+input[type="file"], textarea {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+}
+
+button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover { background: var(--accent-dark); }
+button:disabled { background: #a9b0c9; cursor: not-allowed; }
+
+.error {
+  color: var(--bad);
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+#ai-banner {
+  background: #fff8e6;
+  border-color: #f2d98a;
+  color: #7a5b00;
+  font-size: 14px;
+}
+
+#score-card {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.score-dial-wrap { flex-shrink: 0; }
+
+.score-dial {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: conic-gradient(var(--dial-color, var(--bad)) calc(var(--pct, 0) * 1%), #eceff8 0);
+}
+
+#score-number {
+  font-size: 40px;
+  font-weight: 700;
+  background: var(--card);
+  width: 106px;
+  height: 106px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-max {
+  display: none;
+}
+
+.score-breakdown {
+  flex: 1;
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.breakdown-row { }
+
+.breakdown-row-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.bar-track {
+  background: #eceff8;
+  border-radius: 6px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 6px;
+  background: var(--accent);
+}
+
+.breakdown-notes {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.keyword-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 12px;
+}
+
+.keyword-columns h3 {
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #eef1fb;
+}
+
+.tag.missing {
+  background: #fdecec;
+  color: #9c2626;
+}
+
+.tag.matched {
+  background: #e8f7ee;
+  color: #1a7a44;
+}
+
+.bullets-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bullet-item {
+  border-top: 1px solid var(--border);
+  padding: 14px 0;
+}
+
+.bullet-item:first-of-type { border-top: none; }
+
+.bullet-original {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.bullet-improved {
+  font-size: 14px;
+  margin-top: 6px;
+  padding: 10px 12px;
+  background: #f2f7ff;
+  border-radius: 8px;
+  border-left: 3px solid var(--accent);
+}
+
+.bullet-source {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-left: 8px;
+}
+
+@media (max-width: 600px) {
+  .keyword-columns { grid-template-columns: 1fr; }
+}

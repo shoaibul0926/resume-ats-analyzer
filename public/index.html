@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resume ATS Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Resume ATS Analyzer</h1>
+    <p>Upload your resume, paste a job description, and get an ATS score, missing keywords, and AI-rewritten bullet points.</p>
+  </header>
+
+  <main>
+    <section class="card" id="upload-card">
+      <form id="analyze-form">
+        <div class="field">
+          <label for="resume-file">Resume file (.pdf, .docx, .txt)</label>
+          <input type="file" id="resume-file" name="resume" accept=".pdf,.docx,.txt" required />
+        </div>
+        <div class="field">
+          <label for="job-description">Job description (optional, but required for keyword matching)</label>
+          <textarea id="job-description" name="jobDescription" rows="8" placeholder="Paste the job posting here..."></textarea>
+        </div>
+        <button type="submit" id="analyze-btn">Analyze Resume</button>
+        <p id="form-error" class="error" hidden></p>
+      </form>
+    </section>
+
+    <section class="card" id="ai-banner" hidden>
+      <p>⚡ No AI API key configured on the server — bullet rewrites will use a rule-based fallback instead of full AI generation.</p>
+    </section>
+
+    <section id="results" hidden>
+      <section class="card" id="score-card">
+        <div class="score-dial-wrap">
+          <div id="score-dial" class="score-dial">
+            <span id="score-number">0</span>
+            <span class="score-max">/ 100</span>
+          </div>
+        </div>
+        <div class="score-breakdown" id="score-breakdown"></div>
+      </section>
+
+      <section class="card" id="keywords-card">
+        <h2>Keyword Match</h2>
+        <div class="keyword-columns">
+          <div>
+            <h3>✅ Found in your resume</h3>
+            <div class="tag-list" id="matched-keywords"></div>
+          </div>
+          <div>
+            <h3>❌ Missing — add if relevant</h3>
+            <div class="tag-list" id="missing-keywords"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="bullets-card">
+        <div class="bullets-header">
+          <h2>Bullet Point Improver</h2>
+          <button id="improve-all-btn" type="button">Improve All with AI</button>
+        </div>
+        <div id="bullets-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
